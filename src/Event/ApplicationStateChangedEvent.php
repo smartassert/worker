@@ -10,7 +10,6 @@ use Symfony\Contracts\EventDispatcher\Event;
 class ApplicationStateChangedEvent extends Event
 {
     public function __construct(
-        public readonly ApplicationState $previousState,
-        public readonly ApplicationState $newState,
+        public readonly ApplicationState $state,
     ) {}
 }
