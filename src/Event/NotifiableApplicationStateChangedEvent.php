@@ -40,7 +40,7 @@ class NotifiableApplicationStateChangedEvent extends Event implements Notifiable
     {
         return [
             'job' => $this->job->getLabel(),
-            'state' => $this->event->newState->toArray(),
+            'state' => $this->event->state->toArray(),
         ];
     }
 }

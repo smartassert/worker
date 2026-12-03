@@ -32,7 +32,7 @@ final readonly class EntityMutator
 
         if (false === $postSaveState->equals($preSaveState)) {
             $this->eventDispatcher->dispatch(
-                new ApplicationStateChangedEvent($preSaveState, $postSaveState)
+                new ApplicationStateChangedEvent($postSaveState)
             );
         }
     }
