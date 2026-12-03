@@ -25,6 +25,11 @@ class NotifiableApplicationStateChangedEvent extends Event implements Notifiable
         return $this->job->getStateNotifyUrl();
     }
 
+    public function getNotifyToken(): ?string
+    {
+        return $this->job->getStateNotifyToken();
+    }
+
     public function getRemoteEventName(): string
     {
         return self::REMOTE_EVENT_NAME;

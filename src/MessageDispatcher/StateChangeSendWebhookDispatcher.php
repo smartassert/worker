@@ -17,7 +17,6 @@ readonly class StateChangeSendWebhookDispatcher implements EventSubscriberInterf
 {
     public function __construct(
         private MessageBusInterface $messageBus,
-        private string $secret,
     ) {}
 
     /**
@@ -42,7 +41,12 @@ readonly class StateChangeSendWebhookDispatcher implements EventSubscriberInterf
             return;
         }
 
-        $subscriber = new Subscriber($notifyUrl, $this->secret);
+        $notifyToken = $event->getNotifyToken();
+        if (null === $notifyToken) {
+            return;
+        }
+
+        $subscriber = new Subscriber($notifyUrl, $notifyToken);
 
         $remoteEvent = new RemoteEvent(
             name: $event->getRemoteEventName(),

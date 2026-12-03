@@ -139,7 +139,3 @@ services:
     SmartAssert\WorkerJobSource\Validator\ManifestContentValidator: ~
     SmartAssert\WorkerJobSource\Factory\JobSourceFactory: ~
     SmartAssert\WorkerJobSource\JobSourceDeserializer: ~
-
-    App\MessageDispatcher\StateChangeSendWebhookDispatcher:
-        arguments:
-            $secret: '%state_notify_secret%'
